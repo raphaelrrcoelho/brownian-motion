@@ -511,7 +511,7 @@ theorem IsPavingAnalytic.exists_measurable_section_left {𝓨 : Type*} {m𝓨 : 
     rwa [← h_eq, show g (e y) = y from congrFun hge y]
   · have h_snd : Prod.snd '' (Prod.map e id '' s) = Prod.snd '' s := by rw [Set.image_image]; rfl
     rw [h_snd] at hτ_ae
-    filter_upwards [hτ_ae] with ω hω using propext hω.symm
+    filter_upwards [hτ_ae] with ω hω using hω.symm
 
 /-- **Measurable section theorem**: let `s` be an analytic subset of `Ω × 𝓨`, with `𝓨` a nonempty
 standard Borel space, and let `μ` be an s-finite measure. There is a measurable `τ : Ω → 𝓨` and a
