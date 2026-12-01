@@ -787,7 +787,8 @@ lemma second_estimate {ι Ω : Type*} [TopologicalSpace ι]
           hs.indexComap (Subtype.mono_coe (· ∈ (mesh ι n)))
         filter_upwards [ae_restrict_le hs_mesh.monotone_predictablePart_ae] with ω hmono
         simpa [predictableSeqTop, stoppedValue] using hmono le_top
-      · exact (tauMesh_lt_top_subset_of_lt S 𝓕 P n (by linarith)).eventuallyLE
+      · exact Eventually.of_forall fun _ hω ↦
+          tauMesh_lt_top_subset_of_lt S 𝓕 P n (half_le_self hc) hω
     _ = ∫ ω in {ω | tauMesh S 𝓕 P n (c / 2) ω < (⊤ : mesh ι n)}, predictableSeqTop S 𝓕 P n ω ∂P -
           ∫ ω in {ω | tauMesh S 𝓕 P n (c / 2) ω < (⊤ : mesh ι n)},
             stoppedValue (predictablePart (S ∘ Subtype.val) (meshFiltration 𝓕 n) P)

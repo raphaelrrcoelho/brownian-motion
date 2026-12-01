@@ -143,8 +143,8 @@ lemma UniformIntegrable.add [NormedAddCommGroup E] {X Y : ι → Ω → E} {p : 
 
 lemma UniformIntegrable.neg [NormedAddCommGroup E] {X : ι → Ω → E} {p : ℝ≥0∞}
     (hX : UniformIntegrable X p μ) :
-    UniformIntegrable (-X) p μ := by
-  exact ⟨hX.unifIntegrable.neg, by simpa using hX.iSup_eLpNorm_lt⟩
+    UniformIntegrable (-X) p μ :=
+  ⟨hX.unifIntegrable.neg, by simpa using hX.iSup_eLpNorm_lt⟩
 
 lemma UniformIntegrable.sub [NormedAddCommGroup E] {X Y : ι → Ω → E} {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hX : UniformIntegrable X p μ) (hY : UniformIntegrable Y p μ) :
@@ -158,7 +158,8 @@ lemma uniformIntegrable_of_dominated [NormedAddCommGroup E] [NormedAddCommGroup 
     UniformIntegrable X p μ := by
   choose j hj using hX
   refine ⟨unifIntegrable_iff.2 fun ε hε ↦ ?_, hY.iSup_eLpNorm_lt.trans_le'
-    (iSup_le fun i ↦ (eLpNorm_mono_ae (mX i) (hj i)).trans (le_iSup (fun k ↦ eLpNorm (Y k) p μ) (j i)))⟩
+    (iSup_le fun i ↦ (eLpNorm_mono_ae (mX i) (hj i)).trans
+      (le_iSup (fun k ↦ eLpNorm (Y k) p μ) (j i)))⟩
   obtain ⟨δ, hδ, h⟩ := unifIntegrable_iff.1 hY.unifIntegrable ε hε
   exact ⟨δ, hδ, fun i s hs ↦
     (eLpNorm_mono_ae (mX i).restrict (ae_restrict_of_ae (hj i))).trans (h (j i) s hs)⟩
@@ -228,7 +229,8 @@ lemma UniformIntegrable.condExp' {X : ι → Ω → E} [NormedAddCommGroup E] [N
     {𝓕 : κ → MeasurableSpace Ω} (h𝓕 : ∀ i, 𝓕 i ≤ mΩ) :
     UniformIntegrable (fun (p : ι × κ) ↦ μ[X p.1 | 𝓕 p.2]) 1 μ := by
   refine ⟨?_, hX.iSup_eLpNorm_lt.trans_le'
-    (iSup_le fun p ↦ (eLpNorm_condExp_le_eLpNorm (X p.1) le_rfl).trans (le_iSup (fun i ↦ eLpNorm (X i) 1 μ) p.1))⟩
+    (iSup_le fun p ↦ (eLpNorm_condExp_le_eLpNorm (X p.1) le_rfl).trans
+      (le_iSup (fun i ↦ eLpNorm (X i) 1 μ) p.1))⟩
   refine unifIntegrable_of le_rfl (by simp)
     (fun p ↦ (stronglyMeasurable_condExp.mono (h𝓕 p.2)).aestronglyMeasurable) fun ε hε ↦ ?_
   obtain ⟨δ', δ'_pos, hδ⟩ := unifIntegrable_iff.1 hX.unifIntegrable ε hε
@@ -267,8 +269,9 @@ lemma UniformIntegrable.condExp' {X : ι → Ω → E} [NormedAddCommGroup E] [N
 
 lemma UniformIntegrable.comp {κ : Type*} [NormedAddCommGroup E]
     {X : ι → Ω → E} {p : ℝ≥0∞} (hX : UniformIntegrable X p μ) (f : κ → ι) :
-    UniformIntegrable (X ∘ f) p μ := by
-  exact ⟨hX.unifIntegrable.comp f, hX.iSup_eLpNorm_lt.trans_le' (iSup_comp_le (fun i ↦ eLpNorm (X i) p μ) f)⟩
+    UniformIntegrable (X ∘ f) p μ :=
+  ⟨hX.unifIntegrable.comp f,
+    hX.iSup_eLpNorm_lt.trans_le' (iSup_comp_le (fun i ↦ eLpNorm (X i) p μ) f)⟩
 
 lemma UniformIntegrable.condExp {X : ι → Ω → E} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (hX : UniformIntegrable X 1 μ) {𝓕 : ι → MeasurableSpace Ω}

@@ -479,7 +479,6 @@ lemma isStable_hasStronglyMeasurableSupProcess [SecondCountableTopology ι] :
       · exact le_rfl
       · refine WithTop.untopA_mono (by simp) ?_
         gcongr
-        exact mod_cast hst
     · refine iSup₂_le fun u hu ↦ ?_
       rw [WithTop.le_untopA_iff (by simp)] at hu
       · apply le_iSup₂_of_le (α := ℝ≥0∞) u ?_
