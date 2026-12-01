@@ -334,9 +334,8 @@ lemma uniformIntegrable_of_eLpNorm_le {X : ι → Ω → E} [NormedAddCommGroup 
       · exact hp.le
       · exact ENNReal.toReal_pos (zero_le.trans_lt hp |>.ne') hp'
       · exact ENNReal.toReal_pos (zero_lt_one.trans_le hq |>.ne') hq'
-    lift D to ℝ≥0 using hD with E
     refine lt_of_le_of_lt (iSup_le fun t ↦ ?_)
-      (ENNReal.mul_lt_top (ENNReal.coe_lt_top (r := E)) (ENNReal.coe_lt_top (r := C)))
+      (ENNReal.mul_lt_top hD.lt_top (ENNReal.coe_lt_top (r := C)))
     grw [eLpNorm_le_eLpNorm_mul_rpow_measure_univ hp.le (hX1 t), hX2]
     simp [D_def, mul_comm]
 
