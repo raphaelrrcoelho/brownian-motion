@@ -51,6 +51,7 @@ public import BrownianMotion.Gaussian.GaussianProcess
 public import BrownianMotion.Gaussian.IteratedLogarithm
 public import BrownianMotion.Gaussian.Moment
 public import BrownianMotion.Gaussian.MultivariateGaussian
+public import BrownianMotion.Gaussian.NowhereDifferentiable
 public import BrownianMotion.Gaussian.ProjectiveLimit
 public import BrownianMotion.Gaussian.StochasticProcesses
 public import BrownianMotion.StochasticIntegral.ApproxSeq
