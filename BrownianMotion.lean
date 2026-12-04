@@ -45,6 +45,7 @@ public import BrownianMotion.Continuity.KolmogorovChentsov
 public import BrownianMotion.Continuity.KolmogorovChentsovInequality
 public import BrownianMotion.Continuity.LimitModification
 public import BrownianMotion.Gaussian.BrownianMotion
+public import BrownianMotion.Gaussian.BrownianQuadraticVariation
 public import BrownianMotion.Gaussian.CovMatrix
 public import BrownianMotion.Gaussian.Gaussian
 public import BrownianMotion.Gaussian.GaussianProcess
