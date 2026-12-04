@@ -53,6 +53,7 @@ public import BrownianMotion.Gaussian.Moment
 public import BrownianMotion.Gaussian.MultivariateGaussian
 public import BrownianMotion.Gaussian.ProjectiveLimit
 public import BrownianMotion.Gaussian.StochasticProcesses
+public import BrownianMotion.Gaussian.WienerIntegral
 public import BrownianMotion.StochasticIntegral.ApproxSeq
 public import BrownianMotion.StochasticIntegral.Cadlag
 public import BrownianMotion.StochasticIntegral.ClassD
